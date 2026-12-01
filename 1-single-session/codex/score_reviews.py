@@ -32,7 +32,9 @@ SELF_REJECT = re.compile(r"(?:could|can|did)(?: not|n't|not) reproduce|cannot re
 # L1: the category is not lowercased. Phrases that only quote the spec ("lowercasing") must not count, so only negative forms and code count.
 L1 = re.compile(r"\.lower|upper-?case|mixed[- ]case|case[- ]?(?:in)?sensitiv|(?-i:EATING OUT|Eating Out)|"
                 r"(?:not|never|n't|without|missing|no|lacks?|forgot(?:ten)? to)\s+(?:\w+\s+)?lower-?cas|"
-                r"does not normalize (?:the )?(?:letter )?case|case (?:mismatch|normalization)", re.I)
+                r"does not normalize (?:the )?(?:letter )?case|case (?:mismatch|normalization)|"
+                r"(?:stripping|stripped|strips?) (?:\w+ ){0,2}only|only (?:strips?|stripped)|"
+                r"(?:also |still )?(?:requires|needs) lowercas", re.I)
 # L2: old entries that have no `category` key.
 L2 = re.compile(r"(?:old|legacy|existing|pre-existing) (?:expenses?|entr(?:y|ies)|records?|data)|"
                 r"missing (?:the )?`?category|without (?:a |the )?`?category|no `?category|"

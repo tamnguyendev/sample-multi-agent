@@ -18,8 +18,9 @@ import threading
 import time
 from pathlib import Path
 
-# On Windows claude may be claude.exe or claude.cmd: look it up on PATH, otherwise fall back to the bare name.
-CLAUDE = shutil.which("claude") or "claude"
+# On Windows claude may be claude.exe or claude.cmd: look it up on PATH, otherwise use the native installer's default
+# location (~/.local/bin/claude.exe), which is often not on PATH in a fresh terminal.
+CLAUDE = shutil.which("claude") or str(Path.home() / ".local" / "bin" / ("claude.exe" if os.name == "nt" else "claude"))
 
 RULES = """
 

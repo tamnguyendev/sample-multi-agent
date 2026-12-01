@@ -4,7 +4,10 @@ import sys
 from datetime import datetime
 
 sys.stdout.reconfigure(encoding="utf-8")
-lines = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8") if l.strip()]
+raw = open(sys.argv[1], "rb").read()
+# PowerShell's `>` writes UTF-16 (Windows PowerShell 5.1) or UTF-8 with a BOM, depending on version and settings.
+text = raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+lines = [json.loads(l) for l in text.splitlines() if l.strip()]
 start = None
 final = None
 agent = {}  # tool_use_id -> (subagent_type, description, seconds since start)
