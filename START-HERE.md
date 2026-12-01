@@ -122,7 +122,7 @@ about 4-8 minutes and about 0.85 estimated USD (0.850 measured on the English ve
 | [1.2](1.2-single-session-codex.md) | 1 hour | 300-700 thousand weighted tokens |
 | [2.1](2.1-parallel-sessions.md) | 1 hour | 0.3-0.5 USD parallel, about 0.2 USD single session |
 | [2.2](2.2-parallel-sessions-codex.md) | 45 min | 40-100 thousand weighted tokens |
-| [3](3-agent-teams.md) | 1 hour | about 2 USD |
+| [3](3-agent-teams.md) | 1 hour | about 2.03 USD (English version, measured) |
 | [4](4-claude-writes-codex-reviews.md) | 1 hour | 0.1-0.5 USD plus Codex tokens |
 | [5](5-arbitration-and-measuring-reviewers.md) | 1-2 hours | 300 thousand to 1 million weighted tokens |
 

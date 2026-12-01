@@ -12,15 +12,16 @@
 - Read [START-HERE.md](START-HERE.md#1-words-you-will-meet) first if words like *lead*, *teammate* or *subagent* are new.
 - Lessons 1 and 2 are recommended but not required: this lesson says when to use a team instead of them.
 
-**Time:** about 30 minutes in total. The team itself needed about 4 minutes of working time in the original run.
+**Time:** about 30 minutes in total. The team itself needed about 5 minutes (297 s) in the English run and about 4 minutes of working
+time in the original run.
 
-**Cost:** about 2 USD estimated for the original run (original Vietnamese version, Nov 30 2026). This lesson was **not re-run on the English
-version**, because Agent Teams cannot run with `claude -p`: they need an interactive session. On a subscription login you are not billed that
-amount; it is an API-price estimate. This is the most token-hungry of the three approaches.
+**Cost:** about 2.03 USD estimated (966,811 weighted tokens) in the English run of Dec 1 2026; about 1.98 USD in the original run.
+Agent Teams cannot run with `claude -p`, so the English run was started by hand in a terminal with `run-team.ps1`. On a subscription
+login you are not billed that amount; it is an API-price estimate. This is the most token-hungry of the three approaches.
 
-> **Numbers note.** All measured numbers in this lesson (times, tokens, USD, scores, message counts) come from one real run of the original
-> Vietnamese version of this lab (`run-1`, Windows 11, Claude Code 2.1.332, Nov 30 2026). They were not re-run on this English version,
-> so prompts, identifiers and file names quoted from that run are translated. One run is only an illustration.
+> **Numbers note.** This lesson has two real runs, labeled everywhere: the **English version** (run `en-1`, Dec 1 2026, started by hand
+> with `run-team.ps1`) and the **original Vietnamese version** (`run-1`, Nov 30 2026; prompts, identifiers and file names quoted from it
+> are translated). Same machine: Windows 11, Claude Code 2.1.332, model sonnet. One run each is only an illustration.
 
 ---
 
@@ -248,8 +249,9 @@ You do not need to wait for the teammates to shut down. Commit now and finish.
 ```
 
 In the original run the lead committed within 8 seconds. The current `LEAD-PROMPT.md` was changed after that run: it writes `RESULT.md` and
-commits **first**, only then sends shutdown requests, and does not wait for confirmation. So with the current starter you should not hit this,
-but do not fully trust shutdown confirmations; check the agent panel or the transcripts.
+commits **first**, only then sends shutdown requests, and does not wait for confirmation. The English run confirms the fix: the lead committed,
+sent the three shutdown requests at 270 s, all three teammates approved at 273 s, and nothing hung. Still, do not fully trust shutdown
+confirmations; check the agent panel or the transcripts.
 
 To stop one teammate yourself: select it in the agent panel and press `x`.
 
@@ -343,23 +345,29 @@ To run again, add `-Name run-2` or `-Clean` (delete the old run with the same na
 Other documented limits: a session can have only **one team**; teammates **cannot** create teammates; the lead cannot be changed;
 you cannot set a per-teammate permission mode at creation.
 
-## 6. Numbers (original Vietnamese version, run `run-1`, Nov 30 2026)
+## 6. Numbers
 
-These numbers were **not re-run on the English version** (see the numbers note at the top). One run, sonnet model, subscription login.
+Two runs, one per version, sonnet model, subscription login. **English version:** run `en-1`, Dec 1 2026, current starter.
+**Original version:** run `run-1` of the original Vietnamese version, Nov 30 2026, an older starter (see below).
 
-| Measure | Original run (Vietnamese version) | English version |
+| Measure | English version (`en-1`, Dec 1 2026) | Original version (`run-1`, Nov 30 2026) |
 |---|---|---|
-| Teammates | 3 | not re-run |
-| Messages teammate -> teammate | 19 | not re-run |
-| Messages teammate -> lead | 7 (4 work reports, 3 agreements to shut down) | not re-run |
-| Messages lead -> teammate | 3, all three shutdown requests. Apart from the prompts at creation, the lead sent no work messages | not re-run |
-| Working time | 3 min 50 s, from the lead reading its prompt to the lead finishing the acceptance check and asking for shutdown. About 70 s of that was two teammates waiting for permission approval | not re-run |
-| Time printed by `count_team.py` | 11,392 s. This includes more than 3 hours of the lead waiting for shutdown (Step 6); it is not working time | not re-run |
-| Weighted tokens | 943,835, about 1.98 USD estimated. Lead 400 thousand, `backend` 205 thousand, `tester` 173 thousand, `frontend` 166 thousand | not re-run |
-| Lead wrote code files | No (as the rules require) | not re-run |
-| Hidden check | 12/12 | the reference solution scores 12/12 on this English repo (checked Dec 1 2026) |
-| Fix rounds | 0 | not re-run |
-| The team's own test file | `test_e2e.py`: 10 tests, all green | not re-run |
+| Teammates | 3 | 3 |
+| Messages teammate -> teammate | 22 | 19 |
+| Messages teammate -> lead | 8 (work reports, then 3 shutdown approvals) | 7 (4 work reports, 3 agreements to shut down) |
+| Messages lead -> teammate | 5: 2 requests for a completion report, 3 shutdown requests | 3, all three shutdown requests. Apart from the prompts at creation, the lead sent no work messages |
+| Time printed by `count_team.py` | 297 s (4 min 57 s), first to last transcript line; no hang at shutdown | 11,392 s. This includes more than 3 hours of the lead waiting for shutdown (Step 6); the working time was 3 min 50 s, of which about 70 s was two teammates waiting for permission approval |
+| Weighted tokens | 966,811, about 2.03 USD estimated. Lead 375 thousand, `backend` 231 thousand, `frontend` 186 thousand, `tester` 175 thousand | 943,835, about 1.98 USD estimated. Lead 400 thousand, `backend` 205 thousand, `tester` 173 thousand, `frontend` 166 thousand |
+| Lead wrote code files | No (it wrote only `RESULT.md`) | No |
+| Hidden check | 12/12 (K1-K12 all PASS) | 12/12 |
+| Fix rounds | 0 | 0 |
+| The team's own test file | `test_e2e.py`: 7 tests, all green | `test_e2e.py`: 10 tests, all green |
+| Commit | one commit, `poll app`: `API-CONTRACT.md`, `RESULT.md`, `index.html`, `server.py`, `test_e2e.py` | committed only after a human nudge (Step 6) |
+
+What the English run's `RESULT.md` noted by itself: the page was not opened in a real browser (`frontend` and `tester` ran the page
+script in Node with a stub DOM); `backend` and `frontend` used temporary check scripts in their session scratchpad, outside the run
+folder, although `CLAUDE.md` says not to work outside it; and no shared task list was created because `TaskCreate` was not available,
+so the lead tracked the tasks itself.
 
 The original run used an older starter that also had a deny rule for `Read(./.env)` and did not yet allow `ls`, `cat`, `cd`; that is why two teammates waited for approval.
 The current starter fixes this.
@@ -383,6 +391,12 @@ This is the part only Agent Teams has. What really happened in the original run,
 6. **12:14:03.** `backend` wrote `API-CONTRACT.md` and `server.py` and told the other two. After that `frontend` wrote the page and `tester` wrote the tests.
 
 From the moment all three could send proposals to the moment all three had agreed, only about 15 seconds passed, and the lead never intervened.
+
+**The English run (`en-1`) went the same way.** At 0-5 s (from the first transcript line) all three teammates sent proposals at once,
+so they crossed again. They differed only in the error message for an unknown id. By 14 s all three had agreed on `backend`'s
+version: `GET /api/options` returning `{"options": [...]}`, `POST /api/options/{id}/vote` with no body, and
+`404 {"error": "option not found"}` for an unknown id. `backend` wrote `API-CONTRACT.md` and `server.py` at 32 s. The lead did not
+intervene. No permission prompt held anyone up this time, because the current starter pre-allows `ls`, `cat` and `cd`.
 The lead only observed, noting in its own session that all three had sent proposals at once so the proposals crossed, that the messages between
 them would wake each other up, and that it was leaving them to settle it.
 

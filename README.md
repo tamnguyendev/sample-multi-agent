@@ -9,10 +9,10 @@ numbers measured in real runs.
 **New here? Read [START-HERE.md](START-HERE.md) first:** the words the lessons use, how to install and check the tools,
 which lesson to take first, and a free 5-minute first run.
 
-> **About the numbers.** Each lesson shows two sets of numbers, labeled. **English version:** lessons 1.1, 1.2, 2.1,
-> 2.2, 4 and 5 were re-run on this English version on Dec 1 2026. **Original version:** the earlier runs of the original
+> **About the numbers.** Each lesson shows two sets of numbers, labeled. **English version:** every lesson was re-run on
+> this English version on Dec 1 2026 (lesson 3 by hand, because Agent Teams are interactive only). **Original version:** the earlier runs of the original
 > Vietnamese version of this lab (Nov 30 – Dec 1 2026), not re-run; their quoted excerpts use the translated names.
-> Lesson 3 has only original numbers. Same machine for both: Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0.
+> Same machine for both: Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0.
 
 | Lesson | Model | The job in the lesson | Good fit when | Poor fit when |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Each configuration ran 1–3 times, so these numbers are illustrations, not reli
 
 ### English version (re-run Dec 1 2026)
 
-Every demo except lesson 3 was re-run on this English version, on the same Windows 11 machine, Claude Code 2.1.332,
+Every demo was re-run on this English version (lesson 3 by hand in a terminal), on the same Windows 11 machine, Claude Code 2.1.332,
 Codex CLI 0.171.0. Several runs overlapped on the machine (up to about 6 agent sessions at once), so wall-clock times
 are inflated, most visibly for Codex; tokens and scores are not affected by load.
 
@@ -70,7 +70,7 @@ are inflated, most visibly for Codex; tokens and scores are not affected by load
 | 1.2 | `run_codex.py`, gpt-6-astra medium | 1,212 s | 377 thousand weighted tokens | 19/19 | 10 spawns, reviewer `PASS` 5/5, 29 tests |
 | 2.1 | parallel / single session | 60.7 s / 71.3 s (session) | 0.233 / 0.127 USD | 83/83 both | parallel 1.17x faster, 83% more expensive |
 | 2.2 | parallel / single session | 186 s / 646 s (single slowed by machine load) | 56 / 35 thousand weighted tokens | 83/83 both | the lead committed for the worktree sessions (sandbox) |
-| 3 | Agent Teams | not re-run | | | interactive only; see the lesson for how to run it |
+| 3 | Agent Teams, started by hand with `run-team.ps1` | 297 s | about 2.03 USD (967 thousand weighted tokens) | 12/12, 0 fix rounds | 3 teammates, 22 teammate-to-teammate messages; the API contract was agreed in 14 s without the lead; the lead committed first and did not hang at shutdown (the original run hung for over 3 hours) |
 | 4 | `benchmark --set hard`, Claude / Codex reviewer | 36.7 s / 112.1 s | 0.203 USD / 57 thousand tokens | seeded bugs 5/5 both | the score line counted follow-on findings under K3: read extras by hand |
 | 4 | `flow`, Claude writes, Codex reviews | 392 s | 0.148 USD + 62 thousand tokens | 35/35 before and after | writer right first time; reviewer reported nothing, fix step skipped |
 | 5 | practice A: 12 reviewer-only trials, gpt-6-luna low | 34–54 s per trial | about 200 thousand weighted tokens | — | correct sample: 0/6 false alarms; L1 caught 6/6; L2 caught 0/6 |
@@ -95,8 +95,8 @@ Bugs found and fixed while re-running: `lead.py` (lesson 2.1) did not find `clau
 
 Windows 11, PowerShell 5.1, Claude Code 2.1.332, Codex CLI 0.171.0 (Codex versions of lessons 1 and 2, and lesson 4),
 Python 3.13, git. Not tested on macOS/Linux. The interactive mode of lesson 1 was not tried by hand (it was run with
-`claude -p`). The English version was re-run for lessons 1.1, 1.2, 2.1, 2.2, 4 and 5 (practices A and B) on Dec 1 2026;
-lesson 3 (Agent Teams, interactive only) was checked statically: its hidden check against the reference solution.
+`claude -p`). The English version was re-run for every lesson on Dec 1 2026: lessons 1.1, 1.2, 2.1, 2.2, 4 and 5
+(practices A and B) by script, lesson 3 (Agent Teams, interactive only) by hand in a terminal.
 
 ## What we tried, what broke, how we fixed it
 
