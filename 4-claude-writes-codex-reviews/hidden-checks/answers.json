@@ -1,0 +1,23 @@
+{
+  "note": "Six bugs seeded in seeded-bugs/split_bill.py. A finding matches a bug when it names the same function AND (its line lies in [from-1, to+1] OR its description contains a keyword). A human still re-reads the results. The keyword lists were tuned on reports written in Vietnamese and were not re-run on the English version.",
+  "bugs": [
+    {"id": "L1", "functions": ["split_even"], "from": 14, "to": 15,
+     "description": "Drops the remainder: everyone gets total // n, so the sum is less than total",
+     "keywords": ["remainder", "% n", "divmod", "leftover", "left over", "lost money", "does not sum", "doesn't sum", "not equal to total", "sum is less", "sums to less"]},
+    {"id": "L2", "functions": ["_check_people", "split_even", "bill"], "from": 4, "to": 6,
+     "description": "Does not check for duplicate names",
+     "keywords": ["duplicate", "set(", "unique", "repeated", "same name"]},
+    {"id": "L3", "functions": ["split_by_weight"], "from": 26, "to": 28,
+     "description": "The missing VND are handed out in list order, not by largest fractional part",
+     "keywords": ["fractional", "largest", "list order", "in order", "first people", "first person", "first entries", "instead of the largest"]},
+    {"id": "L4", "functions": ["service_fee"], "from": 34, "to": 34,
+     "description": "Rejects 20% (< 20 instead of <= 20)",
+     "keywords": ["<= 20", "< 20", "20%", "20 %", "inclusive", "upper bound", "boundary", "off-by-one", "off by one"]},
+    {"id": "L5", "functions": ["service_fee"], "from": 36, "to": 36,
+     "description": "round() uses banker's rounding and float: 2,500 -> 2,000, 500 -> 0",
+     "keywords": ["round", "banker", "half", "float", "2500", "2,500", "round-half-even", "to even", "even"]},
+    {"id": "L6", "functions": ["bill"], "from": 47, "to": 49,
+     "description": "Mutates the caller's item dict when eaters is None",
+     "keywords": ["mutate", "mutat", "modifies the input", "modifies the caller", "modifies the item", "modifies each item", "input item", "side effect", "must not modify", "must not be modified", "overwrite", "in place", "in-place"]}
+  ]
+}

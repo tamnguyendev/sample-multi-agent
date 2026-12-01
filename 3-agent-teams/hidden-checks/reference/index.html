@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8"><title>Poll</title>
+<ul id="list"></ul><p id="error" style="color:red"></p>
+<script>
+async function load() {
+  try {
+    const r = await fetch('/api/options'); const j = await r.json();
+    document.getElementById('list').innerHTML = j.options.map(p =>
+      `<li>${p.id}: <b>${p.votes}</b> <button onclick="vote('${p.id}')">Vote</button></li>`).join('');
+  } catch (e) { document.getElementById('error').textContent = 'API error'; }
+}
+async function vote(id) {
+  const r = await fetch('/api/options/' + id, {method: 'POST'});
+  if (!r.ok) document.getElementById('error').textContent = 'Error ' + r.status;
+  load();
+}
+load();
+</script>

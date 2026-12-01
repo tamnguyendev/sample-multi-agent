@@ -1,0 +1,20 @@
+{
+  "note": "Five hard bugs in seeded-bugs-hard/split_bill.py: the code looks careful and the docstrings state the spec correctly; the bugs are in the details. Same matching rule as answers.json. The keyword lists were tuned on reports written in Vietnamese and were not re-run on the English version.",
+  "bugs": [
+    {"id": "K1", "functions": ["split_by_weight"], "from": 28, "to": 28,
+     "description": "reverse=True also reverses the secondary key: on equal fractional parts the person LATER in the dict goes first",
+     "keywords": ["tie", "equal fractional", "same fractional", "reverse", "comes first", "later", "earlier", "ordering"]},
+    {"id": "K2", "functions": ["service_fee"], "from": 38, "to": 38,
+     "description": "+49_999 instead of +50_000: exactly half (500 VND) is rounded down",
+     "keywords": ["49", "50_000", "50000", "half", "rounding", "round"]},
+    {"id": "K3", "functions": ["bill"], "from": 48, "to": 48,
+     "description": "qty < 0 instead of qty < 1: a quantity of 0 is accepted",
+     "keywords": ["qty", "quantity", "< 1", "zero", "< 0"]},
+    {"id": "K4", "functions": ["bill"], "from": 53, "to": 53,
+     "description": "Re-sorts the eaters into the order of people: the remainder no longer follows the order in eaters",
+     "keywords": ["order", "re-sort", "resort", "reorder", "sorted", "eaters"]},
+    {"id": "K5", "functions": ["bill"], "from": 55, "to": 57,
+     "description": "Fee is computed and rounded per item and then summed, instead of on the total of the item amounts",
+     "keywords": ["per item", "per-item", "each item", "every item", "per line", "sum of", "summed", "accumulat", "on the total", "of the total"]}
+  ]
+}

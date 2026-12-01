@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(ls *)",
+      "Bash(cat *)",
+      "Bash(cd *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(pip *)",
+      "Bash(rm -rf *)"
+    ]
+  }
+}
