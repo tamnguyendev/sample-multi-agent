@@ -13,13 +13,16 @@ numbers measured in real runs.
 
 | Lesson | Model | The job in the lesson | Good fit when | Poor fit when |
 |---|---|---|---|---|
-| [1](1-single-session.md) | **One session** acts as lead, hands tasks to an `executor` subagent and reviews with a `reviewer` subagent (clean context, haiku) | 5 small related tasks in an "expense book" CLI app | A batch of small tasks in one repo, sequential work, files that depend on each other, you want it cheap | You need it fast and the tasks are independent |
-| [2](2-parallel-sessions.md) | **A script is the lead**: it starts several `claude -p` sessions in parallel, each in its own git worktree; merges branches and builds ONCE at the end | 3 independent modules (EAN-13, spelling numbers in English, business days) | Work splits cleanly by file, there is an automated check, you need speed, the repo build is heavy | Tasks touch the same code or depend on each other |
+| [1.1](1.1-single-session.md) | **One session** acts as lead, hands tasks to an `executor` subagent and reviews with a `reviewer` subagent (clean context, haiku) | 5 small related tasks in an "expense book" CLI app | A batch of small tasks in one repo, sequential work, files that depend on each other, you want it cheap | You need it fast and the tasks are independent |
+| [1.2](1.2-single-session-codex.md) | The same model with **Codex CLI**: one `codex exec` lead, subagents via `spawn_agent` | The same 5 tasks and hidden suite as 1.1 | You use Codex, or want to compare tools on one job | Read 1.1 first |
+| [2.1](2.1-parallel-sessions.md) | **A script is the lead**: it starts several `claude -p` sessions in parallel, each in its own git worktree; merges branches and builds ONCE at the end | 3 independent modules (EAN-13, spelling numbers in English, business days) | Work splits cleanly by file, there is an automated check, you need speed, the repo build is heavy | Tasks touch the same code or depend on each other |
+| [2.2](2.2-parallel-sessions-codex.md) | The same model with **Codex CLI**: `codex exec` sessions instead of `claude -p` | The same 3 modules and hidden check as 2.1 | You use Codex, or the per-session time is large compared with the build | Read 2.1 first |
 | [3](3-agent-teams.md) | **Agent Teams**: a team lead and teammates who message each other directly | A "poll" web app: backend, frontend and tester must agree on the API contract themselves | Parts must negotiate mid-way; debugging several hypotheses; reviewing from several angles | Unattended runs (it does not run with `-p`); independent tasks or small batches |
 | [4](4-claude-writes-codex-reviews.md) | **Hybrid**: a script lead, Claude Code writes, Codex CLI reviews read-only, Claude accepts/rejects and fixes | A group bill-splitting module; measure the reviewer on seeded bugs, then run the real flow | Risky changes, specs with easy-to-miss details, you want a cheap review step before merging | Small, clearly specified work with good tests: the reviewer only reports trivia |
 | [5](5-arbitration-and-measuring-reviewers.md) | **Arbitration and measuring the reviewer** (uses the Codex version of lesson 1): an 8-rule set for the lead, labels and a burden of evidence for the reviewer | Measure a reviewer on samples with known answers; force disagreements; remove rules one at a time; give the reviewer a tool or a stronger model | You have an agent reviewer but do not know what it catches or how often it raises false alarms; the lead loops needlessly or accepts out-of-spec fixes | A single agent with no review step |
 
-If you are unsure which to pick: start with lesson 1, measure, then scale up. Reasoning and sources:
+Suggested path: 1.1 → 2.1 → 3 → 4 → 5. Add 1.2 and 2.2 if you work with Codex.
+If you are unsure which model to pick: start with lesson 1.1, measure, then scale up. Reasoning and sources:
 [Choosing a multi-agent model](background/choosing-a-multi-agent-model.md). Background for lesson 5:
 [Arbitrating disagreements between agents](background/arbitration-between-agents.md).
 
@@ -28,16 +31,18 @@ If you are unsure which to pick: start with lesson 1, measure, then scale up. Re
 ```
 README.md                         this page
 codex_common.py                   shared helpers for the Codex variants (run `codex exec`, read Codex session logs)
-1-single-session.md               lesson 1 (+ section 11: the Codex version)
+1.1-single-session.md             lesson 1.1 (Claude Code)
+1.2-single-session-codex.md       lesson 1.2 (the same model with Codex CLI)
 1-single-session/                 starter/, hidden-checks/, measure/, codex/ (Codex runner, rules, overlays, reviewer tools)
-2-parallel-sessions.md            lesson 2
+2.1-parallel-sessions.md          lesson 2.1 (Claude Code)
+2.2-parallel-sessions-codex.md    lesson 2.2 (the same model with Codex CLI)
 2-parallel-sessions/              starter/ (lead.py, build.py, tasks/), hidden-checks/, codex/
 3-agent-teams.md                  lesson 3
 3-agent-teams/                    starter/, hidden-checks/ (with a reference solution), run-team.ps1, count_team.py
 4-claude-writes-codex-reviews.md  lesson 4
 4-claude-writes-codex-reviews/    starter/, hidden-checks/, seeded-bugs/, seeded-bugs-hard/, prompts/, run.py
 5-arbitration-and-measuring-reviewers.md   lesson 5 (code lives in 1-single-session/codex/)
-background/                       English summaries of the two research reports behind the lab
+background/                       English summaries of the two research reports behind the lab, and the full run log of lesson 1
 tools/check_repo.py               pre-publish check: no non-English text, no private data, no run logs
 ```
 
@@ -54,8 +59,8 @@ Each configuration ran 1–3 times, so these numbers are illustrations, not reli
 | 1. One session + subagents | 360–449 s | 0.76–0.87 | 19/19 both runs | 10–12 subagent calls; `reviewer` caught 1 deviation from the prompt in run 2 |
 | 2. Parallel sessions, one final build | 64–91 s | 0.28–0.45 | 83/83 all 3 runs | Single-session control: 78–99 s, 0.19–0.21 USD. Parallel was only 1.04–1.21x faster and cost 45–118% more, because the tasks are small and the simulated build does not compete for CPU |
 | 3. Agent Teams | 230 s of work (including ~70 s waiting for permission approvals), 1 run | ~1.98 (lead 42%) | 12/12, 0 fix rounds | 3 teammates, 19 teammate-to-teammate messages; three API proposals crossed, settled by themselves in ~15 s, the lead did not intervene. The lead then hung for over 3 hours waiting for shutdown confirmations |
-| 1, Codex version | 569–1,721 s, 18 runs | 233–720 thousand weighted tokens (ChatGPT plan, no USD) | 12/19, 12/19, 8/19, **19/19** x15 | Runs 1–3 failed because of the "do not edit existing tests" rule and a cheap-model reviewer raising false alarms. Run 4 (reviewer on the lead's model) and runs 5–6 (cheap reviewer + evidence rule) passed everything with 0 false alarms. Runs 7–16 seeded bugs and forced the reviewer: the lead rejected 25, accepted 4, downgraded 2, and logged everything. The rule "the reproduction command must run" (runs 9–10) removed rejections based on broken commands; "reject outright" was followed in 4/5 cases when buried in a rule, 5/5 once it became rule 1 (runs 13–14); with "downgrade" as rule 2 (runs 15–16) no more out-of-spec fixes were accepted. Runs 17–18 gave the executor a cheap model: still all correct, the tasks are too easy to produce real bugs. Reviewer-only trials: on a spec error in another task's area, the cheap model missed 12/15 trials, the lead's model caught 6/6. Giving the cheap reviewer a mechanical check script (`roles/review_check.py`), 60 trials: no better detection (other-task bug 3/15 vs 4/19), but no more unneeded fix requests, about 20% fewer tokens, and when forced it still answered `PASS` in 10/15 trials (7/16 without the tool). Scored automatically with `score_reviews.py`. See lesson 1, section 11 |
-| 2, Codex version | parallel 148 s; single session 235 s | 57 and 38 thousand weighted tokens | 83/83 both | Each session is about 3x slower than Claude, so parallel was 1.59x faster. Sessions in a worktree could not commit by themselves (sandbox); the lead commits for them. See lesson 2, section 12 |
+| 1, Codex version | 569–1,721 s, 18 runs | 233–720 thousand weighted tokens (ChatGPT plan, no USD) | 12/19, 12/19, 8/19, **19/19** x15 | Runs 1–3 failed because of the "do not edit existing tests" rule and a cheap-model reviewer raising false alarms. Run 4 (reviewer on the lead's model) and runs 5–6 (cheap reviewer + evidence rule) passed everything with 0 false alarms. Runs 7–16 seeded bugs and forced the reviewer: the lead rejected 25, accepted 4, downgraded 2, and logged everything. The rule "the reproduction command must run" (runs 9–10) removed rejections based on broken commands; "reject outright" was followed in 4/5 cases when buried in a rule, 5/5 once it became rule 1 (runs 13–14); with "downgrade" as rule 2 (runs 15–16) no more out-of-spec fixes were accepted. Runs 17–18 gave the executor a cheap model: still all correct, the tasks are too easy to produce real bugs. Reviewer-only trials: on a spec error in another task's area, the cheap model missed 12/15 trials, the lead's model caught 6/6. Giving the cheap reviewer a mechanical check script (`roles/review_check.py`), 60 trials: no better detection (other-task bug 3/15 vs 4/19), but no more unneeded fix requests, about 20% fewer tokens, and when forced it still answered `PASS` in 10/15 trials (7/16 without the tool). Scored automatically with `score_reviews.py`. See [lesson 1.2](1.2-single-session-codex.md), [lesson 5](5-arbitration-and-measuring-reviewers.md) and the [run log](background/lesson-1-run-log.md) |
+| 2, Codex version | parallel 148 s; single session 235 s | 57 and 38 thousand weighted tokens | 83/83 both | Each session is about 3x slower than Claude, so parallel was 1.59x faster. Sessions in a worktree could not commit by themselves (sandbox); the lead commits for them. See [lesson 2.2](2.2-parallel-sessions-codex.md) |
 | 4. Claude writes, Codex reviews | Codex review 71–97 s; Claude review 34–43 s | Claude review 0.11–0.21; Codex on a ChatGPT plan, not converted | Seeded bugs: both caught 6/6 and 5/5, 2 runs each | One follow-on bug outside the answer key in the hard set: Codex reported it as its own finding (2/2), Claude mentioned it as a side remark inside finding K5 (2/2). Real flow: the writer was right first time, the reviewer only reported trivia |
 
 ## Tested on

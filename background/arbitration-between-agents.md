@@ -1,6 +1,6 @@
 # Forcing every arbitration down to runnable evidence
 
-> **Note.** This is an English summary of a research report written for the original Vietnamese version of this lab. All measured numbers (times, tokens, USD, scores) come from runs of that version (Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0, Nov 30 - Dec 1 2026). They were not re-run on this English version, so prompts, identifiers and file names quoted here are translated. The lab samples are tiny (1-4 runs per configuration, later 2-6 per cell), so every figure is an illustration, not a statistic. This document backs `5-arbitration-and-measuring-reviewers.md`, and draws on lessons `1-single-session.md`, `3-agent-teams.md` and `4-claude-writes-codex-reviews.md`.
+> **Note.** This is an English summary of a research report written for the original Vietnamese version of this lab. All measured numbers (times, tokens, USD, scores) come from runs of that version (Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0, Nov 30 - Dec 1 2026). They were not re-run on this English version, so prompts, identifiers and file names quoted here are translated. The lab samples are tiny (1-4 runs per configuration, later 2-6 per cell), so every figure is an illustration, not a statistic. This document backs `5-arbitration-and-measuring-reviewers.md`, and draws on lessons `1.1-single-session.md`, `1.2-single-session-codex.md`, `3-agent-teams.md` and `4-claude-writes-codex-reviews.md`.
 
 Claim-strength tags: **[MEASURED]** measured by the source; **[CLAIM]** vendor or author statement, not independently checked; **[INFERENCE]** this report's own conclusion.
 
@@ -137,7 +137,7 @@ Compared with run 4 (same-model reviewer, old rules): the same 19/19, about 400 
 
 ## Seeded bugs: runs 7 and 8, and reviewer-only trials (added Dec 1 2026)
 
-The two open questions were tested three ways; details are in lesson 5 and lesson 1 section 11.
+The two open questions were tested three ways; details are in lesson 5 and in `background/lesson-1-run-log.md`.
 
 **Run 7: a wrong filter function already in the starter code.** The executor on task 1 read the spec sentence (read the key with `k.get("category", "other")`), saw the function was wrong and fixed it before the reviewer looked. 5/5, 19/19, 5 `PASS`. The cell "executor wrong, reviewer misses" was not tested.
 

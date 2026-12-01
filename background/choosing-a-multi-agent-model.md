@@ -1,6 +1,6 @@
 # Choosing a multi-agent model by the structure of the work
 
-> **Note.** This is an English summary of a research report written for the original Vietnamese version of this lab. All measured numbers (times, tokens, USD, scores) come from runs of that version (Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0, Nov 30 - Dec 1 2026). They were not re-run on this English version. Lab numbers are small samples from one machine, and are quoted here only where they bear on the five lessons: `1-single-session.md`, `2-parallel-sessions.md`, `3-agent-teams.md`, `4-claude-writes-codex-reviews.md` and `5-arbitration-and-measuring-reviewers.md`.
+> **Note.** This is an English summary of a research report written for the original Vietnamese version of this lab. All measured numbers (times, tokens, USD, scores) come from runs of that version (Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0, Nov 30 - Dec 1 2026). They were not re-run on this English version. Lab numbers are small samples from one machine, and are quoted here only where they bear on the five lessons: `1.1-single-session.md`, `1.2-single-session-codex.md`, `2.1-parallel-sessions.md`, `2.2-parallel-sessions-codex.md`, `3-agent-teams.md`, `4-claude-writes-codex-reviews.md` and `5-arbitration-and-measuring-reviewers.md`.
 
 **Default to one session with read-only subagents. Move to several independent sessions only when the work splits by file or module and an automated check exists. Use Agent Teams only when workers really must talk to each other mid-task.**
 

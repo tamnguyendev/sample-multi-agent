@@ -3,7 +3,7 @@
 The fifth lesson of the set. Lesson 1 built a lead that hands tasks to an executor and a reviewer. This lesson asks the next question:
 **when the reviewer and the executor disagree, who is right, and what does the lead do?** Every number in this lesson comes from 18
 full runs and about 100 stand-alone reviewer trials on the Codex version of lesson 1. The full log of each run is in
-[lesson 1, section 11](1-single-session.md); the reasoning and the outside sources are in the background note
+[background/lesson-1-run-log.md](background/lesson-1-run-log.md) (setup in [lesson 1.2](1.2-single-session-codex.md)); the reasoning and the outside sources are in the background note
 [Arbitration between agents](background/arbitration-between-agents.md).
 
 > All measured numbers (times, tokens, USD, scores) come from runs of the original Vietnamese version of this lab
@@ -262,7 +262,7 @@ Things the lab did not get to, in the order worth doing them:
    Only then can you measure:
    - the lead wrongly downgrading a real defect to `OUT-OF-SPEC` (the risk of rule 2);
    - an executor that is wrong and then defends the mistake.
-2. **Run the 8 rules on the Claude version** (the `CLAUDE.md` of lesson 1, with `claude -p`) and see whether the behavior is the same.
+2. **Run the 8 rules on the Claude version** (the `CLAUDE.md` of lesson 1.1, with `claude -p`) and see whether the behavior is the same.
 3. **Package the reviewer tool as a skill that loads itself**, and measure whether it is loaded reliably. Today the tool is named directly in the review prompt.
 
 Practical notes for any follow-up: do not run more than about 6 Codex sessions at once; a full `run_codex.py` run costs about 15-25 minutes and 400-700 thousand weighted
