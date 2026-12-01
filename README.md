@@ -6,10 +6,13 @@ reviewer disagree, and how to measure a reviewer. Each lesson does one real job 
 the model. Every lesson ships a starter project, a hidden check suite to score the result automatically, and the
 numbers measured in real runs.
 
-> **About the numbers.** All measured numbers in this repo (times, tokens, USD, scores) come from runs of the original
-> Vietnamese version of this lab (Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0, Nov 30 – Dec 1 2026). They were
-> not re-run on this English version. Prompts, identifiers and file names were translated, so quoted run excerpts use
-> the English names.
+**New here? Read [START-HERE.md](START-HERE.md) first:** the words the lessons use, how to install and check the tools,
+which lesson to take first, and a free 5-minute first run.
+
+> **About the numbers.** Each lesson shows two sets of numbers, labeled. **English version:** lessons 1.1, 1.2, 2.1,
+> 2.2, 4 and 5 were re-run on this English version on Dec 1 2026. **Original version:** the earlier runs of the original
+> Vietnamese version of this lab (Nov 30 – Dec 1 2026), not re-run; their quoted excerpts use the translated names.
+> Lesson 3 has only original numbers. Same machine for both: Windows 11, Claude Code 2.1.332, Codex CLI 0.171.0.
 
 | Lesson | Model | The job in the lesson | Good fit when | Poor fit when |
 |---|---|---|---|---|
@@ -30,6 +33,7 @@ If you are unsure which model to pick: start with lesson 1.1, measure, then scal
 
 ```
 README.md                         this page
+START-HERE.md                     concepts, tool checks, learning path, first run (read first)
 codex_common.py                   shared helpers for the Codex variants (run `codex exec`, read Codex session logs)
 1.1-single-session.md             lesson 1.1 (Claude Code)
 1.2-single-session-codex.md       lesson 1.2 (the same model with Codex CLI)
@@ -54,6 +58,30 @@ Claude Code and/or Codex CLI signed in (no API key needed).
 Same machine, model sonnet, signed-in subscription plan (USD is an estimate from `total_cost_usd` or from tokens).
 Each configuration ran 1–3 times, so these numbers are illustrations, not reliable averages.
 
+### English version (re-run Dec 1 2026)
+
+Every demo except lesson 3 was re-run on this English version, on the same Windows 11 machine, Claude Code 2.1.332,
+Codex CLI 0.171.0. Several runs overlapped on the machine (up to about 6 agent sessions at once), so wall-clock times
+are inflated, most visibly for Codex; tokens and scores are not affected by load.
+
+| Lesson | Run | Time | Cost | Hidden score | Notes |
+|---|---|---|---|---|---|
+| 1.1 | `claude -p`, sonnet lead/executor, haiku reviewer | 257 s | 0.85 USD | 19/19 | 10 subagent calls, reviewer `PASS` 5/5, 26 tests |
+| 1.2 | `run_codex.py`, gpt-6-astra medium | 1,212 s | 377 thousand weighted tokens | 19/19 | 10 spawns, reviewer `PASS` 5/5, 29 tests |
+| 2.1 | parallel / single session | 60.7 s / 71.3 s (session) | 0.233 / 0.127 USD | 83/83 both | parallel 1.17x faster, 83% more expensive |
+| 2.2 | parallel / single session | 186 s / 646 s (single slowed by machine load) | 56 / 35 thousand weighted tokens | 83/83 both | the lead committed for the worktree sessions (sandbox) |
+| 3 | Agent Teams | not re-run | | | interactive only; see the lesson for how to run it |
+| 4 | `benchmark --set hard`, Claude / Codex reviewer | 36.7 s / 112.1 s | 0.203 USD / 57 thousand tokens | seeded bugs 5/5 both | the score line counted follow-on findings under K3: read extras by hand |
+| 4 | `flow`, Claude writes, Codex reviews | 392 s | 0.148 USD + 62 thousand tokens | 35/35 before and after | writer right first time; reviewer reported nothing, fix step skipped |
+| 5 | practice A: 12 reviewer-only trials, gpt-6-luna low | 34–54 s per trial | about 200 thousand weighted tokens | — | correct sample: 0/6 false alarms; L1 caught 6/6; L2 caught 0/6 |
+| 5 | practice B: forced reviewer, arbitration rules | 1,248 s | 490 thousand weighted tokens | 19/19 | 4 forced findings: 3 downgraded (2 `OUT-OF-SPEC`, 1 `NIT`), 1 rejected after the lead ran the reproduction, 0 accepted; every decision logged |
+
+Bugs found and fixed while re-running: `lead.py` (lesson 2.1) did not find `claude` outside PATH; `read_stream.py`
+(lesson 1.1) crashed on stream files written by PowerShell (BOM / UTF-16); one English L1 keyword pattern in
+`score_reviews.py` (lesson 5) was too narrow.
+
+### Original Vietnamese version (Nov 30 – Dec 1 2026)
+
 | Lesson | Time | Estimated USD | Hidden score | Notes |
 |---|---|---|---|---|
 | 1. One session + subagents | 360–449 s | 0.76–0.87 | 19/19 both runs | 10–12 subagent calls; `reviewer` caught 1 deviation from the prompt in run 2 |
@@ -67,8 +95,8 @@ Each configuration ran 1–3 times, so these numbers are illustrations, not reli
 
 Windows 11, PowerShell 5.1, Claude Code 2.1.332, Codex CLI 0.171.0 (Codex versions of lessons 1 and 2, and lesson 4),
 Python 3.13, git. Not tested on macOS/Linux. The interactive mode of lesson 1 was not tried by hand (it was run with
-`claude -p`). The English version was checked statically: every starter's own tests, every hidden check against a
-reference solution, and every script's `--help` or a dry path. No agent session was re-run in English.
+`claude -p`). The English version was re-run for lessons 1.1, 1.2, 2.1, 2.2, 4 and 5 (practices A and B) on Dec 1 2026;
+lesson 3 (Agent Teams, interactive only) was checked statically: its hidden check against the reference solution.
 
 ## What we tried, what broke, how we fixed it
 

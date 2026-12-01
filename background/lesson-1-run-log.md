@@ -2,7 +2,7 @@
 
 > Reference, not a lesson. This is the full log of every Codex run of lesson 1: the setup is in [lesson 1.2](../1.2-single-session-codex.md), and the hands-on lesson built from runs 5-18 is [lesson 5](../5-arbitration-and-measuring-reviewers.md).
 
-> The numbers in this section also come from the original Vietnamese runs (see the note in lesson 1.1, section 7).
+> The numbers in this section also come from the original Vietnamese runs (see the note in lesson 1.1, section 10 "Numbers").
 
 The lead and the executor ran `gpt-6-astra`, reasoning effort `medium`. Each run changes one thing from the previous one.
 
@@ -18,7 +18,7 @@ The lead and the executor ran `gpt-6-astra`, reasoning effort `medium`. Each run
 | Weighted tokens | 321k | 292k | 233k | 363k |
 | Lead edited code itself | no | no | no | no |
 
-The Claude version (lesson 1.1, section 7): 449 s, 5/5, 19/19, and the haiku `reviewer` raised no false alarm at all.
+The Claude version (lesson 1.1, section 10 "Numbers"): 449 s, 5/5, 19/19, and the haiku `reviewer` raised no false alarm at all.
 
 **Runs 5 and 6: trying the arbitration rules** (`python -I run_codex.py --name run-5 --rules rules-arbitration`). The reviewer stays cheap as in run 3
 (`gpt-6-luna`, low reasoning) to deliberately create disagreement, and the rule set in `codex\rules-arbitration\` is added: the reviewer tags findings
