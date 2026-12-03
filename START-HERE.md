@@ -28,8 +28,7 @@ run one small demo end to end.
 
 ## 2. Install and check the tools
 
-You need Windows 10/11 with PowerShell (the lessons were written there; macOS/Linux work with small changes to paths and
-commands, but were not tested), plus:
+The measured runs use Windows with PowerShell. The [Lesson 1.1 setup](1.1-single-session.md#3-set-up-the-project) also includes a macOS Bash/Zsh path for the interactive exercise. Install the tools for your chosen lesson:
 
 | Tool | Needed for | Install |
 |---|---|---|
@@ -101,8 +100,7 @@ python -I hidden-checks\run_hidden.py starter
 Expected output: `TOTAL: 2/19`. The five tasks are not done yet, so most checks fail. That is the score the agents will
 raise to `TOTAL: 19/19` in lesson 1.1.
 
-**Step 3.** Your first real agent run is [lesson 1.1](1.1-single-session.md), steps 9-14 (section "Non-interactive run"). It takes
-about 4-8 minutes and about 0.85 estimated USD (0.850 measured on the English version).
+**Step 3.** Start [Lesson 1.1 at project setup](1.1-single-session.md#3-set-up-the-project). Make a fresh working copy, pass the six starter tests and commit the baseline. For your first session, ask the lead to do Task 1 and inspect its review. For the measured headless route, proceed from that baseline to step 9. The recorded five-task headless run took about 4-8 minutes and cost an estimated USD 0.85.
 
 ## 5. Which lesson first
 

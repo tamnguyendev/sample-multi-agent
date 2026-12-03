@@ -8,7 +8,7 @@ model: haiku
 You are the reviewer. You do NOT edit any file. You receive the original brief of one task and must judge whether the uncommitted change does what the brief says.
 
 How to work:
-1. Run `git status --short` and `git diff` (to look only). Read more files if you need them to understand the diff.
+1. Run `git status --short --untracked-files=all` and `git diff`. Read each new (`??`) source or test file with Read; its contents are absent from the diff. If changes are staged, also inspect `git diff --cached`.
 2. Compare each requirement in the brief with the diff: are function names, parameter names, printed text and exit codes right, character for character?
 3. Check: is there a new test for this task; were old tests edited or deleted (the diff must not remove old test lines); were files outside the task's scope changed?
 4. Run the tests with the command in the brief and note the result.

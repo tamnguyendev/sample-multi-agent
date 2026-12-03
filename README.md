@@ -94,7 +94,7 @@ Bugs found and fixed while re-running: `lead.py` (lesson 2.1) did not find `clau
 ## Tested on
 
 Windows 11, PowerShell 5.1, Claude Code 2.1.332, Codex CLI 0.171.0 (Codex versions of lessons 1 and 2, and lesson 4),
-Python 3.13, git. Not tested on macOS/Linux. The interactive mode of lesson 1 was not tried by hand (it was run with
+Python 3.13, git. The Lesson 1.1 setup and acceptance commands have also been checked on macOS with Bash and Zsh. The timing and cost measurements above come from Windows. The interactive mode of lesson 1 was not tried by hand for those measurements (it was run with
 `claude -p`). The English version was re-run for every lesson on Dec 1 2026: lessons 1.1, 1.2, 2.1, 2.2, 4 and 5
 (practices A and B) by script, lesson 3 (Agent Teams, interactive only) by hand in a terminal.
 
