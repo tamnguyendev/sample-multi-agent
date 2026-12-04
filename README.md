@@ -9,6 +9,15 @@ numbers measured in real runs.
 **New here? Read [START-HERE.md](START-HERE.md) first:** the words the lessons use, how to install and check the tools,
 which lesson to take first, and a free 5-minute first run.
 
+## Build Lessons 1 and 2 from an empty folder
+
+These two walkthroughs follow the macOS Terminal practice sessions. Each includes the files to write, the commands or prompts to run, the output to inspect, and a final acceptance check.
+
+| Open the walkthrough | What you will do |
+|---|---|
+| [Lesson 1.1 · Build the expense book step by step](1-single-session/README.md) | Start with `git init`, build `add`, `list` and `total`, define the executor and reviewer, and give the lead a prompt for each of five tasks. Reproduce the date-validation failure, then check all 6 starter tests and 19 hidden checks. |
+| [Lesson 2.1 · Build the parallel runner step by step](2-parallel-sessions/README.md) | Write three task briefs and a Python lead, create one Git worktree per worker, preview the exact prompt, inspect each commit, merge and build. Run a single-session comparison from the same starting commit and check for 83/83 on both. |
+
 > **About the numbers.** Each lesson shows two sets of numbers, labeled. **English version:** every lesson was re-run on
 > this English version on Dec 1 2026 (lesson 3 by hand, because Agent Teams are interactive only). **Original version:** the earlier runs of the original
 > Vietnamese version of this lab (Nov 30 – Dec 1 2026), not re-run; their quoted excerpts use the translated names.
