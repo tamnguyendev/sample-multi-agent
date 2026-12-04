@@ -28,7 +28,7 @@ run one small demo end to end.
 
 ## 2. Install and check the tools
 
-The measured runs use Windows with PowerShell. The [Lesson 1.1 setup](1.1-single-session.md#3-set-up-the-project) also includes a macOS Bash/Zsh path for the interactive exercise. Install the tools for your chosen lesson:
+The recorded benchmarks use Windows with PowerShell. On macOS, Bash and Zsh instructions cover the interactive expense book in [Lesson 1.1](1.1-single-session.md#3-set-up-the-project) and the parallel run, single-session baseline and acceptance checks in [Lesson 2.1](2.1-parallel-sessions.md#macos-walkthrough). Install the tools for your chosen lesson:
 
 | Tool | Needed for | Install |
 |---|---|---|
