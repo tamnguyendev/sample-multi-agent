@@ -28,6 +28,8 @@ run one small demo end to end.
 
 ## 2. Install and check the tools
 
+To build the projects yourself from an empty folder, follow the [expense book walkthrough](1-single-session/README.md) and then the [parallel runner walkthrough](2-parallel-sessions/README.md). Each opens with the first commands to run in Terminal.
+
 The recorded benchmarks use Windows with PowerShell. On macOS, Bash and Zsh instructions cover the interactive expense book in [Lesson 1.1](1.1-single-session.md#3-set-up-the-project) and the parallel run, single-session baseline and acceptance checks in [Lesson 2.1](2.1-parallel-sessions.md#macos-walkthrough). Install the tools for your chosen lesson:
 
 | Tool | Needed for | Install |
